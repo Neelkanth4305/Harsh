@@ -2,42 +2,36 @@
  * ============================================================================
  * DIGITAL WEDDING INVITATION (KANKOTRI) — SINGLE CONFIGURATION FILE
  * ============================================================================
- * Customized from the Gujarati Kankotri for Chi. Harsh & Chi. Prapti.
+ * Customized for Chi. Harsh & Chi. Prapti's Rajwadi Wedding Invitation.
  * Edit this file to adjust any names, dates, times, venues, or map links.
  */
 
 window.INVITE_CONFIG = {
-  // Couple & Families (from Gujarati Kankotri)
+  // Couple
   couple: {
     groomFirst: "Harsh",
-    groomFull: "Chi. Harsh",
-    groomParents: "Beloved son of Smt. Sonalben & Shri Vijaykumar Devendrabhai Contractor",
-    groomOrigin: "Native of Thasra (Dakor), presently residing in Ahmedabad",
+    groomFull: "Harsh",
     brideFirst: "Prapti",
-    brideFull: "Chi. Prapti",
-    brideParents: "Beloved daughter of Smt. Shripaben & Shri Dipenkumar Ashokbhai Parekh",
-    brideOrigin: "Residing in Ahmedabad",
+    brideFull: "Prapti",
     monogramText: "H & P",
     monogramImage: "assets/monogram.png",
-    weddingDates: "Friday, 12th February 2027",
-    samvatDate: "Vikram Samvat 2083 · Maha Sud 6",
+    weddingDates: "",
     venue: "Ahmedabad",
     city: "Ahmedabad, Gujarat",
     hashtag: "#HarshKiPrapti",
   },
 
-  // Cover & Intro Copy (Translated from Gujarati Kankotri)
+  // Cover & Intro Copy
   cover: {
-    subtitle: "Shubh Vivah · Royal Wedding Invitation",
+    subtitle: "Shubh Vivah",
     tapPrompt: "Tap to Open",
   },
 
   intro: {
-    blessingLine:
-      "By the boundless grace of the Almighty, and with the blessings of our parents, elders, and the warm wishes of all our loved ones,",
-    invitationLine:
-      "We cordially invite you (and your family) to grace this auspicious occasion with your presence and shower your heartfelt blessings upon the newlyweds.",
-    swipeHint: "Swipe up to begin",
+    eyebrow: "Welcome",
+    welcomeLine:
+      "With warm hearts and joyful spirits, we welcome you to celebrate the wedding of",
+    swipeHint: "Swipe up to explore",
   },
 
   // Closing & Final Actions Copy
@@ -65,9 +59,9 @@ window.INVITE_CONFIG = {
       label: "All Ceremonies",
       events: ["haldi", "sangeet", "baraat", "pheras", "reception"],
     },
-    vivah: {
-      label: "Wedding Day (Pithi, Jaan & Hast Melap)",
-      events: ["haldi", "baraat", "pheras"],
+    haldi: {
+      label: "Haldi Only",
+      events: ["haldi"],
     },
     sangeet: {
       label: "Sangeet & Reception",
@@ -79,19 +73,32 @@ window.INVITE_CONFIG = {
     },
   },
 
-  // Events (Exact Gujarati Kankotri Timings + Ceremonies)
+  // Events (Haldi supports both Groom Side & Bride Side venues on one card)
   events: {
     haldi: {
       id: "haldi",
-      eyebrow: "Pithi (Haldi) Ceremony",
-      title: "Rangi Saari",
-      tagline: "An auspicious morning of turmeric, marigold & joyous blessings",
+      eyebrow: "Ceremony 01",
+      title: "Haldi Ceremony",
+      tagline: "A splash of yellow, a touch of love, and endless blessings!",
+      inviteText: "Join us to celebrate the Haldi ceremony of Harsh & Prapti.",
       dayDate: "Friday, 12th February 2027",
       time: "8:30 AM onwards",
       extraNote: "Dress Code: Shades of Yellow & Pink",
-      venueName: "Ahmedabad Venue (Update Address)",
+      venueName: "Ahmedabad, Gujarat",
       venueAddress: "Ahmedabad, Gujarat",
       mapsUrl: "https://maps.google.com/?q=Ahmedabad+Gujarat",
+      venues: [
+        {
+          label: "Groom Side (Harsh)",
+          venueName: "Harsh's Haldi Venue (Update Address)",
+          mapsUrl: "https://maps.google.com/?q=Ahmedabad+Gujarat",
+        },
+        {
+          label: "Bride Side (Prapti)",
+          venueName: "Prapti's Haldi Venue (Update Address)",
+          mapsUrl: "https://maps.google.com/?q=Ahmedabad+Gujarat",
+        },
+      ],
       calendarStart: "2027-02-12T08:30:00+05:30",
       calendarEnd: "2027-02-12T11:30:00+05:30",
       image: "assets/scene-haldi.webp",
@@ -101,9 +108,10 @@ window.INVITE_CONFIG = {
     },
     sangeet: {
       id: "sangeet",
-      eyebrow: "Ring Ceremony & Sangeet",
-      title: "Desi Bling",
-      tagline: "An evening of music, dance & endless sparkle",
+      eyebrow: "Ceremony 02",
+      title: "Sangeet Ceremony",
+      tagline: "Music, dance, laughter, and unforgettable memories!",
+      inviteText: "Let's celebrate the joy of Harsh & Prapti's wedding with a night full of fun.",
       dayDate: "Thursday, 11th February 2027",
       time: "7:00 PM onwards",
       extraNote: "Followed by After Party",
@@ -119,9 +127,10 @@ window.INVITE_CONFIG = {
     },
     baraat: {
       id: "baraat",
-      eyebrow: "Jaan Prasthan (Baraat)",
-      title: "Shahi Jaan Prasthan",
-      tagline: "Royal procession with dhol beats, dancing & celebrations",
+      eyebrow: "Royal Procession",
+      title: "Jaan Prasthan",
+      tagline: "Dhol beats, royal traditions & joyful celebration!",
+      inviteText: "Join the grand Baraat procession as we escort Harsh to begin the sacred wedding rituals.",
       dayDate: "Friday, 12th February 2027",
       time: "2:00 PM onwards",
       extraNote: "Traditional Royal Attire",
@@ -137,9 +146,10 @@ window.INVITE_CONFIG = {
     },
     pheras: {
       id: "pheras",
-      eyebrow: "Hast Melap & Pheras",
-      title: "Forever Begins",
-      tagline: "Sacred vows beneath the mandap as two hearts unite",
+      eyebrow: "Ceremony 03 · Hast Melap",
+      title: "Wedding Ceremony",
+      tagline: "Two hearts, one soul, and a lifetime of togetherness.",
+      inviteText: "Join us as Harsh & Prapti begin their beautiful journey of love and happiness.",
       dayDate: "Friday, 12th February 2027",
       time: "6:00 PM — Shubh Muhurat",
       extraNote: "Vikram Samvat 2083 · Maha Sud 6",
@@ -155,9 +165,10 @@ window.INVITE_CONFIG = {
     },
     reception: {
       id: "reception",
-      eyebrow: "Grand Wedding Reception",
-      title: "Under the Stars",
-      tagline: "A timeless evening of dinner, blessings & celebration",
+      eyebrow: "Ceremony 04",
+      title: "Wedding Reception",
+      tagline: "A new beginning deserves a beautiful celebration!",
+      inviteText: "Come and bless the newlyweds, Harsh & Prapti, as they celebrate their love and togetherness.",
       dayDate: "Friday, 12th February 2027",
       time: "8:00 PM onwards",
       extraNote: "Dinner & Blessings for the Newlyweds",
@@ -173,20 +184,20 @@ window.INVITE_CONFIG = {
     },
   },
 
-  // Family Contacts
+  // Host Names (Shown on "With Warmth From" — no phone numbers)
   rsvp: {
     whatsappNumber: "+919876543210",
     maxGuests: 10,
     contacts: [
-      { name: "Shri Vijaykumar Contractor", role: "Groom's Father", phone: "+91 98765 43210" },
-      { name: "Shri Dipenkumar Parekh", role: "Bride's Father", phone: "+91 98765 43211" },
+      { side: "groom", name: "Vijay Contractor" },
+      { side: "bride", name: "Dipen Parekh" },
     ],
   },
 
-  // Intro Scene Asset & Theme
+  // Intro Scene Asset & Theme (matches AI ivory-champagne center)
   introScene: {
     image: "assets/scene-intro.webp",
-    theme: "dark",
+    theme: "light",
     petalsColor: "gold",
   },
 };

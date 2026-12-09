@@ -3,71 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guest Link Generator — Wedding Invitation</title>
+  <title>Guest Link Generator — Harsh &amp; Prapti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #140d13;
-      --card: #1f141d;
-      --border: rgba(230, 193, 109, 0.25);
-      --gold: #e6c16d;
+      --bg: #1e050b;
+      --card: rgba(54, 10, 21, 0.88);
+      --border: rgba(230, 193, 109, 0.36);
+      --gold: #f3d588;
+      --gold-deep: #b8842a;
       --ivory: #fdf8f0;
-      --muted: #bcae9f;
+      --muted: #decbb7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(135, 28, 52, 0.45), transparent 50%),
+        radial-gradient(circle at 80% 90%, rgba(168, 104, 38, 0.22), transparent 55%),
+        var(--bg);
       color: var(--ivory);
-      font-family: "Montserrat", sans-serif;
-      line-height: 1.5;
-      padding: 24px 16px 60px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      line-height: 1.45;
+      padding: 28px 16px 60px;
+      min-height: 100vh;
     }
     .container {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
     header {
       text-align: center;
-      padding-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
     }
     h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2.2rem;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.1rem, 6vw, 2.8rem);
       color: var(--gold);
-      font-weight: 600;
+      font-weight: 400;
+      line-height: 1.1;
     }
     .subtitle {
+      font-family: "Cinzel", Georgia, serif;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
     .card h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.45rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--gold);
+    }
+    .notice-box {
+      background: rgba(230, 193, 109, 0.1);
+      border: 1px solid rgba(230, 193, 109, 0.48);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--ivory);
+    }
+    .notice-box strong {
+      color: var(--gold);
+    }
+    .notice-box a {
+      color: var(--gold);
+      font-weight: 700;
     }
     label {
       display: block;
-      font-size: 0.76rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.68rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -79,13 +115,13 @@
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #120b10;
+      background: rgba(20, 4, 9, 0.85);
       color: var(--ivory);
-      font-family: inherit;
-      font-size: 0.9rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.05rem;
     }
     textarea {
-      min-height: 120px;
+      min-height: 110px;
       resize: vertical;
     }
     .grid-2 {
@@ -94,7 +130,7 @@
       gap: 12px;
     }
     @media (min-width: 600px) {
-      .grid-2 { grid-template-columns: 2fr 1fr; }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
     }
     .btn-row {
       display: flex;
@@ -103,14 +139,16 @@
     }
     .btn {
       min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(230, 193, 109, 0.14);
+      background: rgba(230, 193, 109, 0.12);
       color: var(--gold);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -119,53 +157,55 @@
       gap: 8px;
     }
     .btn--primary {
-      background: linear-gradient(135deg, #d4a84f, #b0802a);
-      color: #160c11;
+      background: linear-gradient(135deg, #f0cf80, #b8842a);
+      color: #24050b;
       border-color: transparent;
     }
     .btn--wa {
-      background: #1e6f43;
+      background: #1c6b40;
       color: #fff;
       border-color: transparent;
     }
     .output-url {
       padding: 10px 12px;
       border-radius: 10px;
-      background: #0e080c;
+      background: rgba(16, 3, 7, 0.78);
       border: 1px dashed var(--border);
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       word-break: break-all;
       color: var(--gold);
+    }
+    .table-wrap {
+      overflow-x: auto;
     }
     table {
       width: 100%;
       min-width: 580px;
       border-collapse: collapse;
-      font-size: 0.82rem;
+      font-size: 0.96rem;
     }
     th, td {
       text-align: left;
       padding: 10px 8px;
-      border-bottom: 1px solid rgba(230, 193, 109, 0.14);
+      border-bottom: 1px solid rgba(230, 193, 109, 0.16);
       vertical-align: middle;
     }
     th {
+      font-family: "Cinzel", Georgia, serif;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .table-wrap {
-      overflow-x: auto;
+      letter-spacing: 0.1em;
     }
     .mini-btn {
       min-height: 36px;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(230, 193, 109, 0.12);
+      background: rgba(230, 193, 109, 0.14);
       color: var(--gold);
-      font-size: 0.74rem;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.66rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -174,54 +214,65 @@
       margin-right: 6px;
     }
     .mini-btn--wa {
-      background: #1e6f43;
+      background: #1c6b40;
       color: #fff;
       border-color: transparent;
     }
     .back-link {
+      font-family: "Cinzel", Georgia, serif;
       color: var(--gold);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       text-decoration: none;
       align-self: center;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1 id="gen-title">Guest Link Generator</h1>
-      <p class="subtitle">Create personalized WhatsApp-ready wedding invitation links</p>
+      <img src="../assets/monogram.png?v=11" alt="HP Logo" class="header-logo" />
+      <h1 id="gen-title">Harsh &amp; Prapti</h1>
+      <p class="subtitle">Guest Link Generator</p>
     </header>
 
-    <!-- How to Send Guide -->
-    <section class="card">
-      <h2>How to Send to Guests</h2>
-      <ol style="padding-left:18px; font-size:0.84rem; color:#e7ddd3; display:flex; flex-direction:column; gap:6px;">
-        <li><strong>Deploy online first:</strong> Drag your project folder to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" style="color:#e6c16d;">app.netlify.com/drop</a> (free, 10 seconds) so you get a public <code>https://...</code> link instead of <code>localhost</code>.</li>
-        <li><strong>Paste your live URL</strong> in the box below (or open <code>/generator/</code> directly on your deployed site).</li>
-        <li><strong>Enter guest name &amp; group</strong>, then click <strong>Send on WhatsApp</strong> to open WhatsApp with the personalized message &amp; link ready to send.</li>
-      </ol>
+    <!-- Free 24/7 Hosting Notice (Shows when running on localhost) -->
+    <section class="notice-box" id="localhost-warning" style="display:none;">
+      <strong>Important:</strong> You are viewing on <code>localhost</code>. Links generated with <code>localhost</code> only work on your PC while it is turned on. To make links work <strong>24/7 forever for ₹0 (100% Free)</strong>, upload this folder to
+      <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">Netlify Drop</a> or
+      <strong>GitHub Pages</strong>, then paste your live <code>https://...</code> URL below.
     </section>
 
-    <!-- Base URL Setting -->
+    <!-- Live Website URL -->
     <section class="card">
       <div>
-        <label for="base-url">Invitation Base URL (auto-detected, or paste your deployed Vercel/Netlify URL)</label>
-        <input type="text" id="base-url" placeholder="https://your-wedding-invite.vercel.app/" />
+        <label for="base-url">Your Live Website URL</label>
+        <input type="text" id="base-url" placeholder="https://harsh-prapti-wedding.netlify.app/" />
       </div>
     </section>
 
     <!-- Single Guest Link -->
     <section class="card">
       <h2>Single Guest Link</h2>
+      <div>
+        <label for="single-name">Guest / Family Name</label>
+        <input type="text" id="single-name" placeholder="e.g. Sharma Family" />
+      </div>
+
       <div class="grid-2">
         <div>
-          <label for="single-name">Guest / Family Name</label>
-          <input type="text" id="single-name" placeholder="e.g. Aswani Family" />
+          <label for="single-group">Events</label>
+          <select id="single-group"></select>
         </div>
         <div>
-          <label for="single-group">Invitation Group</label>
-          <select id="single-group"></select>
+          <label for="single-side">Sent From</label>
+          <select id="single-side">
+            <option value="groom">Groom Side — Vijay Contractor</option>
+            <option value="bride">Bride Side — Dipen Parekh</option>
+            <option value="">Both Sides</option>
+          </select>
         </div>
       </div>
 
@@ -237,14 +288,23 @@
     <!-- Bulk Guest Link Generator -->
     <section class="card">
       <h2>Bulk Guest Links</h2>
+      <div>
+        <label for="bulk-names">Paste Guest Names (one per line)</label>
+        <textarea id="bulk-names" placeholder="Sharma Family&#10;Patel Family&#10;Rohan &amp; Priya"></textarea>
+      </div>
+
       <div class="grid-2">
         <div>
-          <label for="bulk-names">Paste Guest / Family Names (one per line)</label>
-          <textarea id="bulk-names" placeholder="Aswani Family&#10;Khanchandani Family&#10;Rohan &amp; Priya"></textarea>
+          <label for="bulk-group">Events for Batch</label>
+          <select id="bulk-group"></select>
         </div>
         <div>
-          <label for="bulk-group">Group for Batch</label>
-          <select id="bulk-group"></select>
+          <label for="bulk-side">Sent From</label>
+          <select id="bulk-side">
+            <option value="groom">Groom Side — Vijay Contractor</option>
+            <option value="bride">Bride Side — Dipen Parekh</option>
+            <option value="">Both Sides</option>
+          </select>
         </div>
       </div>
 
@@ -258,7 +318,7 @@
           <thead>
             <tr>
               <th>Guest / Family</th>
-              <th>Group</th>
+              <th>Events</th>
               <th>Link</th>
               <th>Actions</th>
             </tr>
@@ -271,7 +331,7 @@
     <a href="../index.html" class="back-link">&larr; Back to Wedding Invitation</a>
   </div>
 
-  <script src="../config.js"></script>
-  <script src="generator.js"></script>
+  <script src="../config.js?v=11"></script>
+  <script src="generator.js?v=11"></script>
 </body>
 </html>

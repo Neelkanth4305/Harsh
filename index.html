@@ -3,68 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Harsh &amp; Prapti — Wedding Invitation</title>
+  <title>Harsh &amp; Prapti — Royal Wedding Invitation</title>
 
   <!-- Open Graph & Twitter Card for WhatsApp / Instagram Link Previews -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Harsh &amp; Prapti — Wedding Invitation" />
-  <meta property="og:description" content="With the blessings of our families, we joyfully invite you to celebrate our wedding. Tap to open your personalized invitation." />
+  <meta property="og:title" content="Harsh &amp; Prapti — Royal Wedding Invitation" />
+  <meta property="og:description" content="Join us to celebrate the royal wedding of Harsh &amp; Prapti on 12th February 2027." />
   <meta property="og:image" content="assets/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Harsh &amp; Prapti — Wedding Invitation" />
-  <meta name="twitter:description" content="Tap to open your personalized digital wedding invitation." />
+  <meta name="twitter:title" content="Harsh &amp; Prapti — Royal Wedding Invitation" />
+  <meta name="twitter:description" content="Tap to open your personalized Rajwadi wedding invitation." />
   <meta name="twitter:image" content="assets/og-image.jpg" />
-  <meta name="theme-color" content="#1a1218" />
+  <meta name="theme-color" content="#2b0810" />
 
-  <!-- Preload ONLY Cover Monogram & First Scene for Instant Loading -->
+  <!-- Preload ONLY Cover Art, Monogram & First Scene for Instant Loading -->
+  <link rel="preload" as="image" href="assets/scene-cover.webp" />
   <link rel="preload" as="image" href="assets/monogram.png" />
   <link rel="preload" as="image" href="assets/scene-intro.webp" />
 
-  <!-- Google Fonts: Script + Rajwadi Serif + Elegant Body -->
+  <!-- Google Fonts: Script + Rajwadi Serif + Editorial Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
-  <!-- Desktop Ambient Blurred Background -->
+  <!-- Desktop Ambient Blurred Backdrop -->
   <div class="desktop-backdrop" aria-hidden="true"></div>
 
   <!-- Phone-Sized Frame (max-width 430px on desktop, 100% on mobile) -->
   <div class="phone-frame" id="phone-frame">
-    <!-- Floating Petals & Sparkles Overlay -->
+    <!-- Floating Petals & Golden Motes Overlay -->
     <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-    <!-- Top Rajwadi Toran / Bandhanwar Ornament -->
-    <div class="top-ornament" id="top-ornament" aria-hidden="true">
-      <svg viewBox="0 0 430 68" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0 0H430V14C375 34 315 40 215 40C115 40 55 34 0 14V0Z" fill="url(#ornamentGrad)" fill-opacity="0.28"/>
-        <path d="M0 12 Q54 34 108 16 Q162 38 215 18 Q268 38 322 16 Q376 34 430 12" stroke="url(#goldLine)" stroke-width="1.4"/>
-        <circle cx="54" cy="24" r="3" fill="#e6c16d" fill-opacity="0.75"/>
-        <circle cx="108" cy="18" r="2.5" fill="#e6c16d" fill-opacity="0.85"/>
-        <circle cx="162" cy="28" r="3" fill="#e6c16d" fill-opacity="0.75"/>
-        <circle cx="215" cy="20" r="4" fill="#f3d98b" fill-opacity="0.9"/>
-        <circle cx="268" cy="28" r="3" fill="#e6c16d" fill-opacity="0.75"/>
-        <circle cx="322" cy="18" r="2.5" fill="#e6c16d" fill-opacity="0.85"/>
-        <circle cx="376" cy="24" r="3" fill="#e6c16d" fill-opacity="0.75"/>
-        <defs>
-          <linearGradient id="ornamentGrad" x1="0" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#e6c16d" stop-opacity="0.12"/>
-            <stop offset="0.5" stop-color="#e6c16d" stop-opacity="0.58"/>
-            <stop offset="1" stop-color="#e6c16d" stop-opacity="0.12"/>
-          </linearGradient>
-          <linearGradient id="goldLine" x1="0" y1="14" x2="430" y2="14" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#e6c16d" stop-opacity="0.15"/>
-            <stop offset="0.5" stop-color="#f3d98b" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#e6c16d" stop-opacity="0.15"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+    <!-- Sleek Story-Style Top Progress Bar -->
+    <nav class="story-progress hidden" id="story-progress" aria-label="Invitation scenes"></nav>
 
     <!-- Floating Audio Toggle Button (visible on all scenes after opening) -->
     <button
@@ -75,14 +52,14 @@
       title="Mute / Unmute Music"
     >
       <span class="audio-icon audio-icon--on" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
       </span>
       <span class="audio-icon audio-icon--off" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
           <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -90,75 +67,32 @@
       </span>
     </button>
 
-    <!-- Story Progress Dots -->
-    <nav class="story-progress hidden" id="story-progress" aria-label="Invitation scenes"></nav>
-
-    <!-- Scene 0: Rajwadi Cover Screen (Royal Palace Gates Reveal on Tap) -->
+    <!-- Scene 0: Cinematic AI-Illustrated Rajwadi Cover (Zoom-Through Reveal on Tap) -->
     <section class="cover-screen" id="cover-screen" aria-label="Invitation Cover">
-      <div class="cover-curtain cover-curtain--left" aria-hidden="true"></div>
-      <div class="cover-curtain cover-curtain--right" aria-hidden="true"></div>
+      <img src="assets/scene-cover.webp" alt="" class="cover-bg-art" aria-hidden="true" />
+      <div class="cover-scrim" aria-hidden="true"></div>
+      <div class="cover-light-bloom" aria-hidden="true"></div>
 
-      <!-- Rajwadi Cusped Jharokha Arch Frame -->
-      <svg class="cover-jharokha" viewBox="0 0 430 780" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M24 756 V230 Q24 195 56 178 Q46 135 84 114 Q86 72 132 62 Q152 28 215 26 Q278 28 298 62 Q344 72 346 114 Q384 135 374 178 Q406 195 406 230 V756 Z" stroke="#e6c16d" stroke-opacity="0.55" stroke-width="1.6"/>
-        <path d="M34 746 V234 Q34 202 64 186 Q56 146 92 126 Q94 86 138 76 Q158 42 215 40 Q272 42 292 76 Q336 86 338 126 Q374 146 366 186 Q396 202 396 234 V746 Z" stroke="#e6c16d" stroke-opacity="0.28" stroke-width="1"/>
-        <!-- Hanging Palace Lanterns -->
-        <line x1="88" y1="126" x2="88" y2="176" stroke="#e6c16d" stroke-opacity="0.6" stroke-width="1.2"/>
-        <polygon points="88,176 78,190 81,210 95,210 98,190" fill="#e6c16d" fill-opacity="0.25" stroke="#e6c16d" stroke-opacity="0.7" stroke-width="1"/>
-        <line x1="342" y1="126" x2="342" y2="176" stroke="#e6c16d" stroke-opacity="0.6" stroke-width="1.2"/>
-        <polygon points="342,176 332,190 335,210 349,210 352,190" fill="#e6c16d" fill-opacity="0.25" stroke="#e6c16d" stroke-opacity="0.7" stroke-width="1"/>
-      </svg>
+      <div class="cover-content" id="cover-content">
+        <p class="cover-eyebrow cover-anim" style="--d:0" id="cover-subtitle">Shubh Vivah</p>
 
-      <!-- Twin Royal Elephants & Peacocks at Landing Base -->
-      <div class="cover-royal-base" aria-hidden="true">
-        <svg class="cover-elephant" viewBox="0 0 110 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="48" cy="44" rx="24" ry="16" fill="#e6c16d" fill-opacity="0.24"/>
-          <circle cx="72" cy="34" r="12" fill="#e6c16d" fill-opacity="0.26"/>
-          <path d="M82 36 C92 36 96 26 92 17" stroke="#e6c16d" stroke-width="5" stroke-linecap="round" stroke-opacity="0.5"/>
-          <path d="M78 41 L90 45" stroke="#fdf4e3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
-          <rect x="28" y="55" width="7" height="17" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="39" y="56" width="7" height="16" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="52" y="56" width="7" height="16" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="62" y="55" width="7" height="17" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <path d="M31 30 L61 30 L58 47 L34 47 Z" fill="#e6c16d" fill-opacity="0.45"/>
-          <path d="M46 30 V14 M34 15 Q46 6 58 15 Z" stroke="#e6c16d" stroke-width="1.4" fill="#e6c16d" fill-opacity="0.35"/>
-        </svg>
-        <svg class="cover-elephant cover-elephant--right" viewBox="0 0 110 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="48" cy="44" rx="24" ry="16" fill="#e6c16d" fill-opacity="0.24"/>
-          <circle cx="72" cy="34" r="12" fill="#e6c16d" fill-opacity="0.26"/>
-          <path d="M82 36 C92 36 96 26 92 17" stroke="#e6c16d" stroke-width="5" stroke-linecap="round" stroke-opacity="0.5"/>
-          <path d="M78 41 L90 45" stroke="#fdf4e3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
-          <rect x="28" y="55" width="7" height="17" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="39" y="56" width="7" height="16" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="52" y="56" width="7" height="16" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <rect x="62" y="55" width="7" height="17" rx="2" fill="#e6c16d" fill-opacity="0.24"/>
-          <path d="M31 30 L61 30 L58 47 L34 47 Z" fill="#e6c16d" fill-opacity="0.45"/>
-          <path d="M46 30 V14 M34 15 Q46 6 58 15 Z" stroke="#e6c16d" stroke-width="1.4" fill="#e6c16d" fill-opacity="0.35"/>
-        </svg>
-      </div>
-
-      <div class="cover-content">
-        <!-- Auspicious Kalash Emblem -->
-        <div class="cover-kalash" aria-hidden="true">
-          <svg viewBox="0 0 56 44" width="44" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M28 6 C24 11 24 15 28 18 C32 15 32 11 28 6 Z" fill="#f3d98b" fill-opacity="0.88"/>
-            <path d="M18 19 Q28 13 38 19" stroke="#e6c16d" stroke-width="1.5" stroke-linecap="round"/>
-            <ellipse cx="28" cy="29" rx="11" ry="9" fill="#e6c16d" fill-opacity="0.22" stroke="#e6c16d" stroke-width="1.4"/>
-            <path d="M21 21 H35" stroke="#e6c16d" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M22 38 H34" stroke="#e6c16d" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
+        <div class="cover-monogram-wrap cover-anim" style="--d:1">
+          <div class="brand-logo brand-logo--cover" role="img" aria-label="Harsh and Prapti Monogram"></div>
         </div>
 
-        <p class="cover-eyebrow" id="cover-subtitle">Royal Wedding Invitation</p>
-        <div class="cover-monogram-wrap">
-          <img src="assets/monogram.png" alt="Couple Monogram" class="cover-monogram-img" id="cover-monogram-img" />
-          <span class="cover-monogram-text" id="cover-monogram-text">H &amp; P</span>
-        </div>
-        <h1 class="cover-names" id="cover-names">Harsh &amp; Prapti</h1>
-        <p class="cover-date-city" id="cover-date-city"></p>
-        <p class="cover-guest-pill hidden" id="cover-guest-pill"></p>
+        <h1 class="cover-names-row cover-anim" style="--d:2" id="cover-names">
+          <span class="name-left" id="cover-groom">Harsh</span>
+          <span class="weds-badge" aria-label="weds">
+            <span class="weds-line" aria-hidden="true"></span>
+            <span class="weds-text">weds</span>
+            <span class="weds-line" aria-hidden="true"></span>
+          </span>
+          <span class="name-right" id="cover-bride">Prapti</span>
+        </h1>
+        <p class="cover-date-city cover-anim" style="--d:3" id="cover-date-city"></p>
+        <p class="cover-guest-pill cover-anim hidden" style="--d:3" id="cover-guest-pill"></p>
 
-        <button type="button" class="tap-open-btn" id="tap-open-btn">
+        <button type="button" class="tap-open-btn cover-anim" style="--d:4" id="tap-open-btn">
           <span class="tap-open-ring" aria-hidden="true"></span>
           <span class="tap-open-label" id="tap-open-label">Tap to Open</span>
         </button>
@@ -172,10 +106,10 @@
     <audio id="bg-music" preload="none" playsinline></audio>
   </div>
 
-  <!-- Toast Notification for Copy / Calendar Feedback -->
+  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

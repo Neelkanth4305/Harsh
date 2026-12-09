@@ -7,6 +7,7 @@
   const baseUrlInput = document.getElementById("base-url");
   const singleNameInput = document.getElementById("single-name");
   const singleGroupSelect = document.getElementById("single-group");
+  const singleSideSelect = document.getElementById("single-side");
   const singleUrlEl = document.getElementById("single-url");
   const copySingleBtn = document.getElementById("copy-single-btn");
   const waSingleBtn = document.getElementById("wa-single-btn");
@@ -14,17 +15,28 @@
 
   const bulkNamesInput = document.getElementById("bulk-names");
   const bulkGroupSelect = document.getElementById("bulk-group");
+  const bulkSideSelect = document.getElementById("bulk-side");
   const generateBulkBtn = document.getElementById("generate-bulk-btn");
   const copyAllBtn = document.getElementById("copy-all-btn");
   const bulkTableWrap = document.getElementById("bulk-table-wrap");
   const bulkTbody = document.getElementById("bulk-tbody");
 
   document.getElementById("gen-title").textContent =
-    `${CFG.couple.groomFirst} & ${CFG.couple.brideFirst} — Guest Link Generator`;
+    `${CFG.couple.groomFirst} & ${CFG.couple.brideFirst}`;
+
+  const localhostWarning = document.getElementById("localhost-warning");
 
   // Auto-detect root URL (removing /generator/...)
   const autoBase = window.location.href.replace(/\/generator(\/.*)?$/i, "/");
   baseUrlInput.value = autoBase;
+
+  function checkLocalhostWarning() {
+    const val = (baseUrlInput.value || "").toLowerCase();
+    const isLocal = val.includes("localhost") || val.includes("127.0.0.1") || val.startsWith("file:");
+    if (localhostWarning) {
+      localhostWarning.style.display = isLocal ? "block" : "none";
+    }
+  }
 
   // Populate Group Dropdowns from config.js
   Object.entries(CFG.groups).forEach(([key, grp]) => {
@@ -34,13 +46,16 @@
     bulkGroupSelect.add(opt2);
   });
 
-  function buildInviteUrl(name, group) {
+  function buildInviteUrl(name, group, side) {
     let base = baseUrlInput.value.trim() || autoBase;
     if (!base.endsWith("/")) base += "/";
     const qs = new URLSearchParams();
     qs.set("g", group);
     if (name.trim()) {
       qs.set("name", name.trim());
+    }
+    if (side) {
+      qs.set("side", side);
     }
     return `${base}?${qs.toString()}`;
   }
@@ -59,14 +74,17 @@
   function updateSingle() {
     const name = singleNameInput.value;
     const group = singleGroupSelect.value;
-    const url = buildInviteUrl(name, group);
+    const side = singleSideSelect.value;
+    const url = buildInviteUrl(name, group, side);
     singleUrlEl.textContent = url;
     waSingleBtn.href = buildWhatsAppShareUrl(name, url);
     previewSingleBtn.href = url;
+    checkLocalhostWarning();
   }
 
   singleNameInput.addEventListener("input", updateSingle);
   singleGroupSelect.addEventListener("change", updateSingle);
+  singleSideSelect.addEventListener("change", updateSingle);
   baseUrlInput.addEventListener("input", updateSingle);
 
   copySingleBtn.addEventListener("click", async () => {
@@ -90,6 +108,7 @@
       .map((l) => l.trim())
       .filter(Boolean);
     const group = bulkGroupSelect.value;
+    const side = bulkSideSelect.value;
     bulkTbody.innerHTML = "";
     lastBulkRows = [];
 
@@ -99,7 +118,7 @@
     }
 
     lines.forEach((name) => {
-      const url = buildInviteUrl(name, group);
+      const url = buildInviteUrl(name, group, side);
       const waUrl = buildWhatsAppShareUrl(name, url);
       lastBulkRows.push({ name, group, url });
 
