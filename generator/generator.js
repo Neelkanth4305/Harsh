@@ -28,13 +28,17 @@
 
   // Auto-detect root URL (removing /generator/...)
   const autoBase = window.location.href.replace(/\/generator(\/.*)?$/i, "/");
-  baseUrlInput.value = autoBase;
+  const isRunningLocal =
+    autoBase.toLowerCase().includes("localhost") ||
+    autoBase.toLowerCase().includes("127.0.0.1") ||
+    autoBase.toLowerCase().startsWith("file:");
+  baseUrlInput.value = isRunningLocal ? "https://harshkiprapti.vercel.app/" : autoBase;
 
   function checkLocalhostWarning() {
     const val = (baseUrlInput.value || "").toLowerCase();
     const isLocal = val.includes("localhost") || val.includes("127.0.0.1") || val.startsWith("file:");
     if (localhostWarning) {
-      localhostWarning.style.display = isLocal ? "block" : "none";
+      localhostWarning.style.display = isLocal || isRunningLocal ? "block" : "none";
     }
   }
 
@@ -50,6 +54,14 @@
   if (useVercelBtn) {
     useVercelBtn.addEventListener("click", () => {
       baseUrlInput.value = "https://harshkiprapti.vercel.app/";
+      updateSingle();
+    });
+  }
+
+  const useCurrentBtn = document.getElementById("use-current-btn");
+  if (useCurrentBtn) {
+    useCurrentBtn.addEventListener("click", () => {
+      baseUrlInput.value = autoBase;
       updateSingle();
     });
   }
