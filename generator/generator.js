@@ -46,16 +46,24 @@
     bulkGroupSelect.add(opt2);
   });
 
+  const useVercelBtn = document.getElementById("use-vercel-btn");
+  if (useVercelBtn) {
+    useVercelBtn.addEventListener("click", () => {
+      baseUrlInput.value = "https://harshkiprapti.vercel.app/";
+      updateSingle();
+    });
+  }
+
   function buildInviteUrl(name, group, side) {
     let base = baseUrlInput.value.trim() || autoBase;
     if (!base.endsWith("/")) base += "/";
     const qs = new URLSearchParams();
     qs.set("g", group);
-    if (name.trim()) {
-      qs.set("name", name.trim());
-    }
     if (side) {
       qs.set("side", side);
+    }
+    if (name.trim()) {
+      qs.set("n", name.trim());
     }
     return `${base}?${qs.toString()}`;
   }

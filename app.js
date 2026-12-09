@@ -12,15 +12,31 @@
   }
 
   // -------------------------------------------------------------------------
-  // 1. Parse URL Parameters (?g=all&name=Contractor%20Family)
+  // 1. Parse URL Path Shortcuts (/groom, /bride, /sangeet) & Query Params
   // -------------------------------------------------------------------------
   const params = new URLSearchParams(window.location.search);
-  const rawGroup = (params.get("g") || "").trim().toLowerCase();
+  const pathSeg = window.location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
+
+  let rawGroup = (params.get("g") || "").trim().toLowerCase();
+  let rawSide = (params.get("side") || params.get("s") || "").trim().toLowerCase();
+
+  if (!rawGroup) {
+    if (pathSeg === "groom") {
+      rawGroup = "all";
+      if (!rawSide) rawSide = "groom";
+    } else if (pathSeg === "bride") {
+      rawGroup = "all";
+      if (!rawSide) rawSide = "bride";
+    } else if (CFG.groups[pathSeg]) {
+      rawGroup = pathSeg;
+    }
+  }
+
   const groupKey = CFG.groups[rawGroup] ? rawGroup : CFG.defaultGroup;
   const groupInfo = CFG.groups[groupKey];
-  const rawName = (params.get("name") || "").trim();
+  const rawName = (params.get("name") || params.get("n") || "").trim();
   const guestName = rawName ? rawName.replace(/\s+/g, " ") : "";
-  const sideParam = (params.get("side") || "").trim().toLowerCase();
+  const sideParam = rawSide === "g" ? "groom" : rawSide === "b" ? "bride" : rawSide;
 
   const prefersReducedMotion =
     window.matchMedia &&

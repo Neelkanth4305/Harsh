@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/groom", "destination": "/index.html" },
+    { "source": "/bride", "destination": "/index.html" },
+    { "source": "/haldi", "destination": "/index.html" },
+    { "source": "/sangeet", "destination": "/index.html" },
+    { "source": "/reception", "destination": "/index.html" },
+    { "source": "/generator", "destination": "/generator/index.html" }
+  ]
+}
